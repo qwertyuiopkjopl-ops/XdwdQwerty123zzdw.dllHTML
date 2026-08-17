@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XdwdQwerty123zzdw.dll</title>
+<link rel="icon" href="kot.png" type="image/png">
+<style>
+:root {
+  --neon: #00ffff;
+  --neon2: #ff00ff;
+  --glow: rgba(0, 255, 255, .55);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow-x: hidden; }
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #000 url('fon.png') center/cover fixed no-repeat;
+  color: #fff;
+  cursor: none;
+  user-select: none;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050510; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--neon), var(--neon2)); border-radius: 5px; }
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-dot {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--neon));
+  box-shadow: 0 0 12px var(--glow), 0 0 24px var(--glow);
+  transition: transform .12s ease;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99998;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--neon2);
+  box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(255,0,255,.4);
+  transition: width .18s ease, height .18s ease, border-color .18s ease;
+}
+.cursor-ring.hover { width: 60px; height: 60px; border-color: #fff; }
+a, button, .btn, .nav-tag { cursor: none; }
+
+/* ===== CLICK-TO-ENTER ===== */
+#splash {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(0,20,40,.55), rgba(0,0,0,.92)), url('fon.png') center/cover fixed no-repeat;
+  cursor: pointer;
+  text-align: center;
+  animation: pulse-bg 6s ease-in-out infinite;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+#splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+#splash .title {
+  font-size: clamp(28px, 6vw, 64px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite, float 3s ease-in-out infinite;
+  text-shadow: 0 0 30px var(--glow);
+}
+#splash .sub { margin-top: 18px; font-size: 18px; color: rgba(255,255,255,.75); animation: float 4s ease-in-out infinite reverse; }
+#splash .enter {
+  margin-top: 36px;
+  padding: 16px 46px;
+  font-size: 20px; font-weight: 700; letter-spacing: 3px;
+  color: #000;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  border: none; border-radius: 40px;
+  box-shadow: 0 0 25px var(--glow), 0 0 50px rgba(255,0,255,.35);
+  animation: blink 1.2s ease-in-out infinite;
+  transition: transform .2s ease;
+}
+#splash .enter:hover { transform: scale(1.1); }
+#splash .hint { position: absolute; bottom: 24px; color: rgba(255,255,255,.4); font-size: 13px; animation: blink 2s infinite; }
+
+/* ===== MAIN ===== */
+#main { min-height: 100vh; display: none; padding: 30px 16px 80px; position: relative; }
+#main.show { display: block; animation: fadeIn 1s ease; }
+
+.bg-anim {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('fon.png') center/cover fixed no-repeat;
+  animation: zoomdrift 24s ease-in-out infinite alternate;
+}
+.bg-anim::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0,0,0,.45);
+}
+
+/* particles */
+#particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.p { position: absolute; border-radius: 50%; opacity: .8; animation: rise linear infinite; }
+
+/* profile card */
+.card {
+  max-width: 780px; margin: 20px auto;
+  background: rgba(8, 12, 30, 0.02);
+  border: 1px solid rgba(0,255,255,.35);
+  border-radius: 24px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 40px rgba(0,255,255,.18), inset 0 0 30px rgba(255,0,255,.06);
+  overflow: hidden;
+  animation: cardIn 1s cubic-bezier(.2,.9,.3,1.3);
+  position: relative;
+}
+.card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px;
+  pointer-events: none;
+  background: linear-gradient(120deg, var(--neon), transparent 30%, transparent 70%, var(--neon2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-border 5s linear infinite;
+}
+.card-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 26px;
+  padding: 34px 30px 22px;
+}
+.avatar-wrap { position: relative; }
+.avatar {
+  width: 150px; height: 150px; border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid transparent;
+  background: linear-gradient(90deg, var(--neon), var(--neon2)) border-box;
+  box-shadow: 0 0 30px var(--glow);
+  animation: float 3s ease-in-out infinite, spin-hue 6s linear infinite;
+}
+.avatar-wrap::after {
+  content: ''; position: absolute; inset: -18px; border-radius: 50%;
+  border: 2px dashed rgba(0,255,255,.4);
+  pointer-events: none;
+  animation: rotate360 8s linear infinite;
+}
+.online {
+  position: absolute; bottom: 10px; right: 10px;
+  width: 22px; height: 22px; border-radius: 50%; background: #0f0;
+  box-shadow: 0 0 12px #0f0; animation: blink 1.4s infinite;
+}
+.info { flex: 1; min-width: 240px; }
+.nick {
+  font-size: clamp(26px, 5vw, 44px); font-weight: 900; letter-spacing: 2px;
+  word-break: break-all;
+  background: linear-gradient(90deg, #fff, var(--neon), var(--neon2), #fff);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 4s linear infinite;
+}
+.badge {
+  display: inline-block; margin: 8px 4px 0 0;
+  padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: #000; border-radius: 30px;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  box-shadow: 0 0 12px rgba(0,255,255,.4);
+  animation: float 2.5s ease-in-out infinite;
+}
+.badge:nth-child(2n) { animation-delay: .4s; }
+.badge:nth-child(3n) { animation-delay: .8s; }
+.status {
+  margin-top: 14px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.92);
+  background: rgba(0,0,0,.35); border-left: 3px solid var(--neon2);
+  padding: 12px 16px; border-radius: 0 12px 12px 0;
+}
+.status b { color: var(--neon); }
+
+/* stats / reactions */
+.stats {
+  display: flex; gap: 14px; padding: 18px 30px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  flex-wrap: wrap; justify-content: center;
+}
+.stat {
+  flex: 1; min-width: 140px; text-align: center;
+  padding: 12px; border-radius: 16px;
+  background: rgba(0,0,0,.3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.stat:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,255,255,.25); }
+.stat .num { font-size: 26px; font-weight: 900; }
+.stat .lbl { font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,.6); text-transform: uppercase; }
+.stat.likes .num { color: #00ff88; text-shadow: 0 0 14px rgba(0,255,136,.6); }
+.stat.dislikes .num { color: #ff4466; text-shadow: 0 0 14px rgba(255,68,102,.6); }
+.stat.rate { font-size: 20px; font-weight: 900; animation: float 2s ease-in-out infinite; }
+
+.btn-row { display: flex; justify-content: center; gap: 16px; padding: 20px 30px 10px; flex-wrap: wrap; }
+.btn {
+  padding: 14px 34px; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+  border: 2px solid transparent; border-radius: 40px;
+  color: #fff; background: rgba(0,0,0,.4); position: relative; overflow: hidden;
+  transition: transform .2s, box-shadow .2s, background .3s;
+}
+.btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+  transition: left .5s;
+}
+.btn:hover::before { left: 100%; }
+.btn:active { transform: scale(.93); }
+.btn-like { border-color: #00ff88; box-shadow: 0 0 16px rgba(0,255,136,.4); }
+.btn-like:hover { background: rgba(0,255,136,.18); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,255,136,.5); }
+.btn-dislike { border-color: #ff4466; box-shadow: 0 0 16px rgba(255,68,102,.4); }
+.btn-dislike:hover { background: rgba(255,68,102,.18); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(255,68,102,.5); }
+.btn.active-like { background: linear-gradient(90deg, #00ff88, #00ccaa); color: #000; }
+.btn.active-dislike { background: linear-gradient(90deg, #ff4466, #ff6688); color: #000; }
+
+/* comments */
+.comments { padding: 26px 30px 34px; }
+.comments h2 {
+  font-size: 22px; letter-spacing: 2px; margin-bottom: 18px;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.comment-form { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.comment-form input {
+  flex: 1; min-width: 200px; padding: 13px 18px; font-size: 14px;
+  border: 1px solid rgba(0,255,255,.3); border-radius: 30px;
+  background: rgba(0,0,0,.45); color: #fff; outline: none;
+  user-select: text; -webkit-user-select: text;
+  transition: box-shadow .25s, border-color .25s;
+}
+.comment-form input::placeholder { color: rgba(255,255,255,.4); }
+.comment-form input:focus { border-color: var(--neon); box-shadow: 0 0 18px rgba(0,255,255,.35); }
+.comment-form button {
+  padding: 13px 26px; font-weight: 800; letter-spacing: 1px;
+  border: none; border-radius: 30px; color: #000;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  box-shadow: 0 0 18px var(--glow);
+  transition: transform .2s;
+}
+.comment-form button:hover { transform: scale(1.06); }
+.comment-list { display: flex; flex-direction: column; gap: 14px; max-height: 460px; overflow-y: auto; padding-right: 6px; }
+.c-item {
+  padding: 14px 18px; border-radius: 16px;
+  background: rgba(0,0,0,.4);
+  border: 1px solid rgba(255,255,255,.07);
+  animation: slideIn .45s ease both;
+  transition: transform .2s, box-shadow .2s;
+}
+.c-item:hover { transform: translateX(4px); box-shadow: 0 0 16px rgba(255,0,255,.2); }
+.c-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.c-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon); }
+.c-name { font-weight: 700; color: var(--neon); }
+.c-time { font-size: 11px; color: rgba(255,255,255,.4); margin-left: auto; }
+.c-text { font-size: 14px; line-height: 1.5; word-break: break-word; }
+.c-empty { text-align: center; color: rgba(255,255,255,.4); padding: 30px; font-style: italic; }
+
+/* music toggle */
+#musicBtn {
+  position: fixed; right: 18px; top: 18px; z-index: 9990;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid var(--neon); background: rgba(0,0,0,.5);
+  color: #fff; font-size: 22px;
+  box-shadow: 0 0 16px var(--glow);
+  display: none; align-items: center; justify-content: center;
+  animation: float 2.5s ease-in-out infinite;
+}
+#musicBtn.show { display: flex; }
+.playing::after {
+  content: ''; position: absolute; bottom: 4px; right: 6px;
+  width: 12px; height: 12px; border-radius: 50%; background: #0f0; box-shadow: 0 0 8px #0f0;
+}
+
+/* toast */
+#toast {
+  position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(80px);
+  background: rgba(0,0,0,.85); border: 1px solid var(--neon);
+  color: #fff; padding: 13px 26px; border-radius: 40px; z-index: 10001;
+  box-shadow: 0 0 24px var(--glow);
+  transition: transform .35s ease; pointer-events: none; font-size: 14px;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* music equalizer */
+.eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; margin-left: 8px; }
+.eq span { width: 4px; background: var(--neon); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+.eq span:nth-child(2) { animation-delay: .15s; }
+.eq span:nth-child(3) { animation-delay: .3s; }
+.eq span:nth-child(4) { animation-delay: .45s; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(60px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes pulse-bg { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes spin-hue { to { filter: hue-rotate(360deg); } }
+@keyframes rotate360 { to { transform: rotate(360deg); } }
+@keyframes zoomdrift { from { transform: scale(1); } to { transform: scale(1.15); } }
+@keyframes rise {
+  from { transform: translateY(105vh) translateX(0); opacity: 0; }
+  10% { opacity: .8; }
+  to { transform: translateY(-10vh) translateX(60px); opacity: 0; }
+}
+@keyframes eq { 0%,100% { height: 6px; } 50% { height: 18px; } }
+
+@media (max-width: 600px) {
+  .card-head { justify-content: center; text-align: center; }
+  .avatar { width: 120px; height: 120px; }
+  .comments { padding: 20px 18px 28px; }
+  .card { margin: 10px auto; }
+}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="title">XdwdQwerty123zzdw.dll</div>
+  <div class="sub">✦  лучший профиль во вселенной  ✦</div>
+  <button class="enter">НАЖМИ СЮДА</button>
+  <div class="hint">кликни чтобы войти в профиль ▸▸▸</div>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="bg-anim"></div>
+
+<div id="musicBtn" class="playing">♪</div>
+<audio id="music" src="v.mp3" loop></audio>
+
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<div id="main">
+  <div class="card">
+    <div class="card-head">
+      <div class="avatar-wrap">
+        <img class="avatar" src="kot.png" alt="avatar">
+        <div class="online"></div>
+      </div>
+      <div class="info">
+        <div class="nick">XdwdQwerty123zzdw.dll</div>
+        <span class="badge">⚡ OWNER GMCRY</span>
+        <span class="badge">👨‍💻 CODER</span>
+        <span class="badge">🎧 KM</span>
+        <div class="status">
+          <b>Описание:</b> owner GMCRY · Coder C#, C++, python, java<br>
+          i love <b>km</b> ❤ <b>rating</b> <span class="eq"><span></span><span></span><span></span><span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat likes"><div class="num" id="likeCount">0</div><div class="lbl">❤ Лайки</div></div>
+      <div class="stat dislikes"><div class="num" id="dislikeCount">0</div><div class="lbl">💔 Дизлайки</div></div>
+      <div class="stat rate"><div class="num" id="rateText">☆☆☆☆☆</div><div class="lbl">Рейтинг</div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-like" id="btnLike">👍 ЛАЙК</button>
+      <button class="btn btn-dislike" id="btnDislike">👎 ДИЗЛАЙК</button>
+    </div>
+
+    <div class="comments">
+      <h2>💬 Комментарии</h2>
+      <form class="comment-form" id="commentForm">
+        <input id="commentInput" type="text" maxlength="300" placeholder="Напиши свой комментарий..." required>
+        <button type="submit">➤ Отправить</button>
+      </form>
+      <div class="comment-list" id="commentList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- music ---------- */
+const music = $('music');
+const musicBtn = $('musicBtn');
+function tryPlayMusic() {
+  music.volume = 0.35;
+  music.play().catch(() => {});
+  musicBtn.classList.add('show');
+}
+musicBtn.addEventListener('click', () => {
+  if (music.paused) { music.play(); musicBtn.classList.add('playing'); }
+  else { music.pause(); musicBtn.classList.remove('playing'); }
+});
+
+/* ---------- splash / enter ---------- */
+$('splash').addEventListener('click', () => {
+  $('splash').classList.add('hide');
+  $('main').classList.add('show');
+  tryPlayMusic();
+  spawnBurst();
+});
+
+/* ---------- custom cursor ---------- */
+const dot = $('cDot'), ring = $('cRing');
+let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx - 6 + 'px';
+  dot.style.top = my - 6 + 'px';
+});
+(function loop(){
+  rx += (mx - rx) * .18;
+  ry += (my - ry) * .18;
+  ring.style.left = rx - 19 + 'px';
+  ring.style.top = ry - 19 + 'px';
+  requestAnimationFrame(loop);
+})();
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a,button,.btn,input,.comment-list')) ring.classList.add('hover');
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('a,button,.btn,input,.comment-list')) ring.classList.remove('hover');
+});
+
+/* ---------- particles ---------- */
+const canvas = $('particles');
+const ctx = canvas.getContext('2d');
+let W, H, parts = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+const COLORS = ['#00ffff','#ff00ff','#ffffff','#00ff88'];
+for (let i = 0; i < 60; i++) parts.push({
+  x: Math.random()*W, y: Math.random()*H,
+  r: Math.random()*3+1, vx: (Math.random()-.5)*.4, vy: -(Math.random()*1+ .3),
+  c: COLORS[Math.floor(Math.random()*COLORS.length)]
+});
+(function anim(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.y < -10){ p.y = H + 10; p.x = Math.random()*W; }
+    if (p.x < -10) p.x = W + 10; if (p.x > W+10) p.x = -10;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = p.c;
+    ctx.shadowColor = p.c; ctx.shadowBlur = 10;
+    ctx.fill();
+  });
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(anim);
+})();
+
+/* ---------- data (localStorage) ---------- */
+const LS = {
+  get likes(){ return +localStorage.getItem('gm_likes') || 0; },
+  set likes(v){ localStorage.setItem('gm_likes', v); },
+  get dislikes(){ return +localStorage.getItem('gm_dislikes') || 0; },
+  set dislikes(v){ localStorage.setItem('gm_dislikes', v); },
+  get vote(){ return localStorage.getItem('gm_vote') || ''; },
+  set vote(v){ localStorage.setItem('gm_vote', v); },
+  get comments(){ try { return JSON.parse(localStorage.getItem('gm_comments')) || []; } catch { return []; } },
+  set comments(v){ localStorage.setItem('gm_comments', JSON.stringify(v)); }
+};
+
+function renderStats(){
+  $('likeCount').textContent = LS.likes;
+  $('dislikeCount').textContent = LS.dislikes;
+  const total = LS.likes + LS.dislikes;
+  const ratio = total ? LS.likes / total : 1;
+  const stars = Math.round(ratio * 5);
+  $('rateText').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+  const vote = LS.vote;
+  $('btnLike').classList.toggle('active-like', vote === 'like');
+  $('btnDislike').classList.toggle('active-dislike', vote === 'dislike');
+}
+
+$('btnLike').addEventListener('click', () => {
+  if (LS.vote === 'like') { LS.likes--; LS.vote = ''; toast('Лайк убран 💔'); }
+  else {
+    if (LS.vote === 'dislike') LS.dislikes--;
+    LS.likes++; LS.vote = 'like';
+    toast('Спасибо за лайк! ❤');
+    spawnHearts();
+  }
+  renderStats();
+});
+$('btnDislike').addEventListener('click', () => {
+  if (LS.vote === 'dislike') { LS.dislikes--; LS.vote = ''; toast('Дизлайк убран 💙'); }
+  else {
+    if (LS.vote === 'like') LS.likes--;
+    LS.dislikes++; LS.vote = 'dislike';
+    toast('Ну и зря 🥺');
+  }
+  renderStats();
+});
+
+/* ---------- comments ---------- */
+function esc(s){ return s.replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderComments(){
+  const list = $('commentList');
+  const arr = LS.comments;
+  if (!arr.length) {
+    list.innerHTML = '<div class="c-empty">Пока нет комментариев — будь первым! ✨</div>';
+    return;
+  }
+  list.innerHTML = arr.map((c, i) => `
+    <div class="c-item">
+      <div class="c-head">
+        <img class="c-av" src="kot.png" alt="av">
+        <span class="c-name">${esc(c.name)}</span>
+        <span class="c-time">${esc(c.time)}</span>
+      </div>
+      <div class="c-text">${esc(c.text)}</div>
+    </div>`).join('');
+  list.scrollTop = 0;
+}
+$('commentForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('commentInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const arr = LS.comments;
+  arr.unshift({
+    name: localStorage.getItem('gm_name') || 'Anonymous',
+    time: new Date().toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }),
+    text
+  });
+  LS.comments = arr;
+  input.value = '';
+  renderComments();
+  toast('Комментарий отправлен! 🚀');
+});
+renderComments();
+renderStats();
+
+/* ---------- helpers ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function spawnBurst(){
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;left:50%;top:50%;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:9999;
+      background:${COLORS[i%COLORS.length]};box-shadow:0 0 12px ${COLORS[i%COLORS.length]};
+      transform:translate(-50%,-50%);
+      transition:all 1s cubic-bezier(.1,.8,.3,1);opacity:1;`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      const a = Math.random()*Math.PI*2, d = 120+Math.random()*200;
+      el.style.transform = `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`;
+      el.style.opacity = 0;
+    });
+    setTimeout(() => el.remove(), 1100);
+  }
+}
+function spawnHearts(){
+  const body = document.body;
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement('div');
+    el.textContent = '❤';
+    el.style.cssText = `position:fixed;left:50%;top:60%;font-size:${18+Math.random()*22}px;color:#ff4466;
+      pointer-events:none;z-index:9999;text-shadow:0 0 12px #ff4466;transform:translate(-50%,-50%);opacity:1;
+      transition:all 1.4s ease-out;`;
+    body.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${(Math.random()-.5)*300}px,${-(60+Math.random()*180)}px) rotate(${(Math.random()-.5)*90}deg)`;
+      el.style.opacity = 0;
+    });
+    setTimeout(() => el.remove(), 1500);
+  }
+}
+</script>
+</body>
+</html>
